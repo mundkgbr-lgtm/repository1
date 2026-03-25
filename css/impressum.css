@@ -1,0 +1,110 @@
+/* ============================================
+   JurFind - Impressum Styles
+   ============================================ */
+
+.impressum-page {
+    padding: 120px 24px 80px;
+    min-height: calc(100vh - 200px);
+}
+
+.impressum-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 48px 56px;
+    box-shadow: var(--shadow);
+}
+
+.impressum-container h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.impressum-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+}
+
+.impressum-section {
+    margin-bottom: 32px;
+}
+
+.impressum-section h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.impressum-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.impressum-section p {
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.impressum-section a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.impressum-section a:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+.impressum-section em {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.impressum-footer-note {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+    text-align: center;
+}
+
+.impressum-footer-note p {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+/* Footer links on impressum page */
+.footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .impressum-container {
+        padding: 32px 24px;
+    }
+
+    .impressum-container h1 {
+        font-size: 1.6rem;
+    }
+}

@@ -1,971 +1,516 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kennethateinankleinen – Ihr Anwalt. Einfach gefunden.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --blue:       #1a73e8;
-      --blue-dark:  #1558c0;
-      --blue-light: #e8f0fe;
-      --teal:       #00bfa5;
-      --teal-dark:  #00897b;
-      --gray-50:    #f8fafc;
-      --gray-100:   #f1f5f9;
-      --gray-200:   #e2e8f0;
-      --gray-600:   #475569;
-      --gray-800:   #1e293b;
-      --white:      #ffffff;
-      --radius:     12px;
-      --shadow:     0 4px 24px rgba(0,0,0,.08);
-      --shadow-lg:  0 12px 40px rgba(0,0,0,.14);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--gray-800);
-      background: var(--white);
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw;
-      height: 68px;
-      background: rgba(255,255,255,.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--gray-200);
-    }
-
-    .nav-logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--blue), var(--teal));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.5px;
-    }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--gray-600);
-      font-size: .92rem;
-      font-weight: 500;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover { color: var(--blue); }
-
-    .nav-cta {
-      background: var(--blue);
-      color: var(--white) !important;
-      padding: .55rem 1.3rem;
-      border-radius: 8px;
-      font-weight: 600 !important;
-      transition: background .2s !important;
-    }
-
-    .nav-cta:hover { background: var(--blue-dark) !important; color: var(--white) !important; }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 100px 5vw 60px;
-      background: linear-gradient(160deg, #f0f7ff 0%, #e8f5f3 50%, #f8fafc 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(26,115,232,.07) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(0,191,165,.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--blue-light);
-      color: var(--blue);
-      border-radius: 999px;
-      padding: .35rem 1rem;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-    }
-
-    .hero-badge::before { content: '⚖️'; font-size: 1rem; }
-
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      max-width: 820px;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--blue), var(--teal));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--gray-600);
-      text-align: center;
-      max-width: 580px;
-      line-height: 1.7;
-      margin-bottom: 2.8rem;
-    }
-
-    /* Search bar */
-    .search-bar {
-      display: flex;
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: var(--shadow-lg), 0 0 0 1px var(--gray-200);
-      overflow: hidden;
-      width: 100%;
-      max-width: 780px;
-      margin-bottom: 1.5rem;
-    }
-
-    .search-field {
-      display: flex; align-items: center; gap: .8rem;
-      padding: 1rem 1.4rem;
-      flex: 1;
-      border-right: 1px solid var(--gray-200);
-    }
-
-    .search-field:last-of-type { border-right: none; }
-
-    .search-field svg { flex-shrink: 0; color: var(--blue); }
-
-    .search-field input, .search-field select {
-      border: none; outline: none;
-      font-size: .97rem;
-      font-family: inherit;
-      color: var(--gray-800);
-      background: transparent;
-      width: 100%;
-    }
-
-    .search-field label {
-      display: block;
-      font-size: .72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      color: var(--gray-600);
-      margin-bottom: .2rem;
-    }
-
-    .search-btn {
-      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-      color: var(--white);
-      border: none;
-      padding: 1rem 2.2rem;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: opacity .2s;
-      white-space: nowrap;
-    }
-
-    .search-btn:hover { opacity: .9; }
-
-    /* Map CTA button */
-    .map-btn {
-      display: inline-flex; align-items: center; gap: .7rem;
-      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-      color: var(--white);
-      text-decoration: none;
-      padding: .9rem 2rem;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      box-shadow: 0 6px 24px rgba(0,191,165,.35);
-      transition: transform .2s, box-shadow .2s;
-      margin-top: .5rem;
-    }
-
-    .map-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(0,191,165,.45);
-    }
-
-    .map-btn svg { flex-shrink: 0; }
-
-    /* Stats ribbon */
-    .stats {
-      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
-      margin-top: 3.5rem;
-      padding-top: 2.5rem;
-      border-top: 1px solid var(--gray-200);
-      width: 100%; max-width: 780px;
-    }
-
-    .stat { text-align: center; }
-
-    .stat-num {
-      font-size: 2rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--blue), var(--teal));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .stat-label { font-size: .82rem; color: var(--gray-600); margin-top: .2rem; }
-
-    /* ── SECTIONS ── */
-    section { padding: 90px 5vw; }
-
-    .section-tag {
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: .8rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -.5px;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--gray-600);
-      max-width: 520px;
-      line-height: 1.7;
-    }
-
-    /* ── SPECIALIZATIONS ── */
-    .specializations { background: var(--gray-50); }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-top: 3rem;
-    }
-
-    .spec-card {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.2rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color .2s, transform .2s, box-shadow .2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .spec-card:hover {
-      border-color: var(--blue);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
-    .spec-icon { font-size: 2.2rem; margin-bottom: .8rem; display: block; }
-
-    .spec-name {
-      font-size: .9rem;
-      font-weight: 600;
-      color: var(--gray-800);
-    }
-
-    .spec-count {
-      font-size: .78rem;
-      color: var(--gray-600);
-      margin-top: .3rem;
-    }
-
-    /* ── HOW IT WORKS ── */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      margin-top: 3.5rem;
-    }
-
-    .step {
-      display: flex; flex-direction: column; gap: 1rem;
-    }
-
-    .step-num {
-      width: 52px; height: 52px;
-      background: linear-gradient(135deg, var(--blue), var(--teal));
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--white);
-      flex-shrink: 0;
-    }
-
-    .step-title { font-size: 1.05rem; font-weight: 700; }
-
-    .step-desc { font-size: .92rem; color: var(--gray-600); line-height: 1.6; }
-
-    /* ── LAWYER CARDS PREVIEW ── */
-    .lawyers { background: var(--gray-50); }
-
-    .lawyers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.4rem;
-      margin-top: 3rem;
-    }
-
-    .lawyer-card {
-      background: var(--white);
-      border-radius: 16px;
-      border: 1px solid var(--gray-200);
-      overflow: hidden;
-      transition: box-shadow .25s, transform .25s;
-      cursor: pointer;
-    }
-
-    .lawyer-card:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-4px);
-    }
-
-    .card-header {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1.3rem 1.4rem;
-      border-bottom: 1px solid var(--gray-100);
-    }
-
-    .avatar {
-      width: 58px; height: 58px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: linear-gradient(135deg, var(--blue-light), #d0f4ef);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-    }
-
-    .card-info { flex: 1; }
-
-    .card-name { font-size: 1rem; font-weight: 700; }
-
-    .card-spec {
-      font-size: .8rem;
-      color: var(--blue);
-      font-weight: 600;
-      margin-top: .15rem;
-    }
-
-    .card-rating {
-      display: flex; align-items: center; gap: .3rem;
-      font-size: .82rem;
-      color: var(--gray-600);
-      margin-top: .3rem;
-    }
-
-    .stars { color: #f59e0b; letter-spacing: 1px; }
-
-    .card-body { padding: 1rem 1.4rem; }
-
-    .card-meta {
-      display: flex; gap: 1.4rem; flex-wrap: wrap;
-      font-size: .82rem;
-      color: var(--gray-600);
-      margin-bottom: .9rem;
-    }
-
-    .card-meta span { display: flex; align-items: center; gap: .35rem; }
-
-    .badge {
-      display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
-      border-radius: 6px;
-      padding: .2rem .7rem;
-      font-size: .75rem;
-      font-weight: 600;
-    }
-
-    .badge-busy {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .card-footer {
-      padding: 1rem 1.4rem;
-      border-top: 1px solid var(--gray-100);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-
-    .slot-label { font-size: .78rem; color: var(--gray-600); }
-
-    .slot-time {
-      font-size: .88rem;
-      font-weight: 600;
-      color: var(--teal-dark);
-      margin-top: .1rem;
-    }
-
-    .book-btn {
-      background: var(--blue);
-      color: var(--white);
-      border: none;
-      padding: .55rem 1.2rem;
-      border-radius: 8px;
-      font-size: .85rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background .2s;
-    }
-
-    .book-btn:hover { background: var(--blue-dark); }
-
-    /* ── TESTIMONIALS ── */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.4rem;
-      margin-top: 3rem;
-    }
-
-    .testi {
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: 16px;
-      padding: 1.8rem;
-    }
-
-    .testi-quote {
-      font-size: .97rem;
-      line-height: 1.7;
-      color: var(--gray-600);
-      margin-bottom: 1.2rem;
-    }
-
-    .testi-quote::before { content: '"'; font-size: 2rem; color: var(--blue); line-height: 0; vertical-align: -.4em; }
-
-    .testi-author { display: flex; align-items: center; gap: .8rem; }
-
-    .testi-avatar {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #dbeafe, #d0f4ef);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-    }
-
-    .testi-name { font-size: .9rem; font-weight: 600; }
-
-    .testi-sub { font-size: .78rem; color: var(--gray-600); }
-
-    /* ── FOR LAWYERS CTA ── */
-    .for-lawyers {
-      background: linear-gradient(135deg, var(--blue), #0d47a1);
-      color: var(--white);
-    }
-
-    .for-lawyers-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 2rem; flex-wrap: wrap;
-    }
-
-    .for-lawyers .section-tag { color: rgba(255,255,255,.7); }
-
-    .for-lawyers .section-title { color: var(--white); }
-
-    .for-lawyers .section-sub { color: rgba(255,255,255,.8); max-width: 480px; }
-
-    .btn-white {
-      display: inline-block;
-      background: var(--white);
-      color: var(--blue);
-      border-radius: 10px;
-      padding: .85rem 2rem;
-      font-weight: 700;
-      font-size: .97rem;
-      text-decoration: none;
-      transition: opacity .2s;
-      flex-shrink: 0;
-    }
-
-    .btn-white:hover { opacity: .92; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--gray-800);
-      color: rgba(255,255,255,.6);
-      padding: 3.5rem 5vw 2rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .footer-brand .nav-logo { font-size: 1.1rem; -webkit-text-fill-color: unset; background: none; color: var(--white); }
-
-    .footer-desc { font-size: .87rem; line-height: 1.7; margin-top: .7rem; }
-
-    .footer-col h4 {
-      font-size: .85rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: .9rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
-
-    .footer-col a {
-      font-size: .87rem;
-      color: rgba(255,255,255,.6);
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .footer-col a:hover { color: var(--white); }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding-top: 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
-      font-size: .82rem;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 700px) {
-      .search-bar { flex-direction: column; border-radius: 14px; }
-      .search-field { border-right: none; border-bottom: 1px solid var(--gray-200); }
-      .search-field:last-of-type { border-bottom: none; }
-      .search-btn { border-radius: 0 0 14px 14px; padding: 1.1rem; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-      .stats { gap: 1.5rem; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JurFind – Anwälte finden & Termine buchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<!-- ── NAVIGATION ── -->
-<nav>
-  <span class="nav-logo">Kennethateinankleinen</span>
-  <ul class="nav-links">
-    <li><a href="#wie-es-funktioniert">So funktioniert's</a></li>
-    <li><a href="#anwaelte">Anwälte</a></li>
-    <li><a href="#fachgebiete">Fachgebiete</a></li>
-    <li><a href="#fuer-anwaelte">Für Kanzleien</a></li>
-    <li><a href="#" class="nav-cta">Anmelden</a></li>
-  </ul>
-</nav>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-badge">Deutschlands Anwaltsplattform Nr. 1</div>
-
-  <h1>Den richtigen Anwalt finden –<br /><span>schnell, einfach & online</span></h1>
-
-  <p class="hero-sub">
-    Verbinden Sie sich mit qualifizierten Anwälten in Ihrer Nähe. Termin buchen,
-    Beratung erhalten – alles auf einer Plattform.
-  </p>
-
-  <!-- Search -->
-  <div class="search-bar">
-    <div class="search-field">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-      </svg>
-      <div style="flex:1">
-        <label for="s-specialty">Fachgebiet</label>
-        <input id="s-specialty" type="text" placeholder="z.B. Arbeitsrecht, Familienrecht …" />
-      </div>
-    </div>
-    <div class="search-field">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-        <circle cx="12" cy="9" r="2.5"/>
-      </svg>
-      <div style="flex:1">
-        <label for="s-location">Standort</label>
-        <input id="s-location" type="text" placeholder="Stadt, PLZ …" />
-      </div>
-    </div>
-    <button class="search-btn" onclick="window.location.href='maps.html'">Suchen</button>
-  </div>
-
-  <!-- Map CTA -->
-  <a href="maps.html" class="map-btn">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-      <circle cx="12" cy="9" r="2.5"/>
-    </svg>
-    Anwälte in meiner Nähe
-  </a>
-
-  <!-- Stats -->
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-num">3.800+</div>
-      <div class="stat-label">Registrierte Kanzleien</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">48.000+</div>
-      <div class="stat-label">Zufriedene Mandanten</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">98%</div>
-      <div class="stat-label">Weiterempfehlungsrate</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">24h</div>
-      <div class="stat-label">Ø Rückmeldung</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FACHGEBIETE ── -->
-<section class="specializations" id="fachgebiete">
-  <div class="section-tag">Fachgebiete</div>
-  <h2 class="section-title">Was suchen Sie?</h2>
-  <p class="section-sub">Wir decken alle Rechtsbereiche ab – von Familienrecht bis Unternehmensrecht.</p>
-
-  <div class="spec-grid">
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">💼</span>
-      <div class="spec-name">Arbeitsrecht</div>
-      <div class="spec-count">412 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">👨‍👩‍👧</span>
-      <div class="spec-name">Familienrecht</div>
-      <div class="spec-count">387 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🏠</span>
-      <div class="spec-name">Mietrecht</div>
-      <div class="spec-count">341 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🚗</span>
-      <div class="spec-name">Verkehrsrecht</div>
-      <div class="spec-count">298 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">⚖️</span>
-      <div class="spec-name">Strafrecht</div>
-      <div class="spec-count">276 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🏢</span>
-      <div class="spec-name">Unternehmensrecht</div>
-      <div class="spec-count">254 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">💻</span>
-      <div class="spec-name">IT-Recht</div>
-      <div class="spec-count">189 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🌍</span>
-      <div class="spec-name">Ausländerrecht</div>
-      <div class="spec-count">167 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">💰</span>
-      <div class="spec-name">Steuerrecht</div>
-      <div class="spec-count">203 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🏥</span>
-      <div class="spec-name">Medizinrecht</div>
-      <div class="spec-count">142 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">📜</span>
-      <div class="spec-name">Erbrecht</div>
-      <div class="spec-count">219 Anwälte</div>
-    </a>
-    <a class="spec-card" href="maps.html">
-      <span class="spec-icon">🛡️</span>
-      <div class="spec-name">Versicherungsrecht</div>
-      <div class="spec-count">158 Anwälte</div>
-    </a>
-  </div>
-</section>
-
-<!-- ── HOW IT WORKS ── -->
-<section id="wie-es-funktioniert">
-  <div class="section-tag">So einfach geht's</div>
-  <h2 class="section-title">In 3 Schritten zum Anwalt</h2>
-  <p class="section-sub">Kein langer Papierkram. Kein ewiges Warten. Einfach Termin buchen und Hilfe erhalten.</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-title">Anwalt suchen</div>
-      <div class="step-desc">
-        Geben Sie Ihr Anliegen und Ihren Standort ein oder nutzen Sie die interaktive Kartensuche,
-        um Kanzleien in Ihrer Nähe zu finden.
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-title">Profil vergleichen</div>
-      <div class="step-desc">
-        Lesen Sie Bewertungen, prüfen Sie Fachgebiete und Verfügbarkeiten –
-        und wählen Sie den Anwalt, der am besten zu Ihrem Fall passt.
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-title">Termin buchen</div>
-      <div class="step-desc">
-        Buchen Sie einen Termin direkt online – ob persönlich, telefonisch oder per
-        Videoberatung. Sie erhalten sofort eine Bestätigung.
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-title">Bewerten & empfehlen</div>
-      <div class="step-desc">
-        Nach Ihrer Beratung können Sie Ihren Anwalt bewerten und so anderen Mandanten
-        bei der Entscheidung helfen.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── ANWÄLTE PREVIEW ── -->
-<section class="lawyers" id="anwaelte">
-  <div class="section-tag">Empfohlene Anwälte</div>
-  <h2 class="section-title">Top-bewertete Kanzleien</h2>
-  <p class="section-sub">Geprüfte Anwälte mit echten Bewertungen von zufriedenen Mandanten.</p>
-
-  <div class="lawyers-grid">
-
-    <div class="lawyer-card">
-      <div class="card-header">
-        <div class="avatar">👩‍⚖️</div>
-        <div class="card-info">
-          <div class="card-name">Dr. Sabine Keller</div>
-          <div class="card-spec">Familienrecht · Erbrecht</div>
-          <div class="card-rating">
-            <span class="stars">★★★★★</span> 4.9 (127 Bewertungen)
-          </div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚖️</span>
+                <span class="logo-text">JurFind</span>
+            </a>
+            <div class="nav-links">
+                <a href="maps.html" class="nav-link">Anwälte in meiner Nähe</a>
+                <a href="#fachgebiete" class="nav-link">Fachgebiete</a>
+                <a href="#so-funktionierts" class="nav-link">So funktioniert's</a>
+                <a href="#bewertungen" class="nav-link">Bewertungen</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="loginBtn">Anmelden</button>
+                <button class="btn btn-primary" id="registerBtn">Registrieren</button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Menü öffnen">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>📍 Hamburg-Mitte</span>
-          <span>🏢 Einzelkanzlei</span>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="maps.html" class="mobile-link">Anwälte in meiner Nähe</a>
+            <a href="#fachgebiete" class="mobile-link">Fachgebiete</a>
+            <a href="#so-funktionierts" class="mobile-link">So funktioniert's</a>
+            <a href="#bewertungen" class="mobile-link">Bewertungen</a>
+            <a href="#" class="mobile-link">Anmelden</a>
+            <a href="#" class="mobile-link highlight">Registrieren</a>
         </div>
-        <span class="badge">● Heute verfügbar</span>
-      </div>
-      <div class="card-footer">
-        <div>
-          <div class="slot-label">Nächster freier Termin</div>
-          <div class="slot-time">Heute, 14:30 Uhr</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
         </div>
-        <button class="book-btn" onclick="window.location.href='maps.html'">Buchen</button>
-      </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Finden Sie den <span class="highlight-text">passenden Anwalt</span> in Ihrer Nähe
+                </h1>
+                <p class="hero-subtitle">
+                    Buchen Sie online Ihren Beratungstermin – schnell, einfach und kostenlos. Über 2.500 Anwälte in ganz Deutschland.
+                </p>
+
+                <!-- Search Box -->
+                <div class="search-box">
+                    <div class="search-field">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Fachgebiet, Name oder Kanzlei" id="searchInput">
+                    </div>
+                    <div class="search-field">
+                        <span class="search-icon">📍</span>
+                        <input type="text" placeholder="Ort oder PLZ" id="locationInput">
+                    </div>
+                    <button class="btn btn-search" id="searchBtn">Suchen</button>
+                </div>
+
+                <!-- CTA Map Button -->
+                <a href="maps.html" class="btn btn-map-cta">
+                    <span class="map-icon">🗺️</span>
+                    Anwälte in meiner Nähe
+                    <span class="arrow">→</span>
+                </a>
+
+                <!-- Quick Tags -->
+                <div class="quick-tags">
+                    <span class="tag-label">Beliebte Suchen:</span>
+                    <a href="maps.html?q=familienrecht" class="tag">Familienrecht</a>
+                    <a href="maps.html?q=arbeitsrecht" class="tag">Arbeitsrecht</a>
+                    <a href="maps.html?q=mietrecht" class="tag">Mietrecht</a>
+                    <a href="maps.html?q=strafrecht" class="tag">Strafrecht</a>
+                    <a href="maps.html?q=verkehrsrecht" class="tag">Verkehrsrecht</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card card-1">
+                    <div class="card-avatar">👩‍⚖️</div>
+                    <div class="card-info">
+                        <strong>Dr. Anna Müller</strong>
+                        <span>Familienrecht</span>
+                        <div class="card-rating">★★★★★ <small>4.9</small></div>
+                    </div>
+                    <span class="card-badge available">Verfügbar</span>
+                </div>
+                <div class="hero-card card-2">
+                    <div class="card-avatar">👨‍⚖️</div>
+                    <div class="card-info">
+                        <strong>RA Thomas Weber</strong>
+                        <span>Arbeitsrecht</span>
+                        <div class="card-rating">★★★★★ <small>4.8</small></div>
+                    </div>
+                    <span class="card-badge available">Heute frei</span>
+                </div>
+                <div class="hero-card card-3">
+                    <div class="card-check">✓ Termin bestätigt</div>
+                    <div class="card-detail">Montag, 15:30 Uhr</div>
+                    <div class="card-detail">Erstberatung Mietrecht</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat">
+                <span class="stat-number" data-target="2500">0</span>
+                <span class="stat-label">Anwälte</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-target="150000">0</span>
+                <span class="stat-label">Vermittelte Termine</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-target="98">0</span>
+                <span class="stat-label">% Zufriedenheit</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-target="350">0</span>
+                <span class="stat-label">Städte</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fachgebiete Section -->
+    <section class="section fachgebiete" id="fachgebiete">
+        <div class="section-container">
+            <h2 class="section-title">Fachgebiete</h2>
+            <p class="section-subtitle">Finden Sie spezialisierte Anwälte für Ihr Rechtsgebiet</p>
+            <div class="fach-grid">
+                <a href="maps.html?q=familienrecht" class="fach-card">
+                    <div class="fach-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Familienrecht</h3>
+                    <p>Scheidung, Sorgerecht, Unterhalt</p>
+                    <span class="fach-count">420 Anwälte</span>
+                </a>
+                <a href="maps.html?q=arbeitsrecht" class="fach-card">
+                    <div class="fach-icon">💼</div>
+                    <h3>Arbeitsrecht</h3>
+                    <p>Kündigung, Abfindung, Vertrag</p>
+                    <span class="fach-count">380 Anwälte</span>
+                </a>
+                <a href="maps.html?q=mietrecht" class="fach-card">
+                    <div class="fach-icon">🏠</div>
+                    <h3>Mietrecht</h3>
+                    <p>Mietvertrag, Kündigung, Nebenkosten</p>
+                    <span class="fach-count">310 Anwälte</span>
+                </a>
+                <a href="maps.html?q=strafrecht" class="fach-card">
+                    <div class="fach-icon">⚖️</div>
+                    <h3>Strafrecht</h3>
+                    <p>Verteidigung, Anklage, Berufung</p>
+                    <span class="fach-count">290 Anwälte</span>
+                </a>
+                <a href="maps.html?q=verkehrsrecht" class="fach-card">
+                    <div class="fach-icon">🚗</div>
+                    <h3>Verkehrsrecht</h3>
+                    <p>Bußgeld, Unfall, Führerschein</p>
+                    <span class="fach-count">260 Anwälte</span>
+                </a>
+                <a href="maps.html?q=erbrecht" class="fach-card">
+                    <div class="fach-icon">📜</div>
+                    <h3>Erbrecht</h3>
+                    <p>Testament, Erbfolge, Nachlass</p>
+                    <span class="fach-count">195 Anwälte</span>
+                </a>
+                <a href="maps.html?q=handelsrecht" class="fach-card">
+                    <div class="fach-icon">🏢</div>
+                    <h3>Handels- & Gesellschaftsrecht</h3>
+                    <p>Gründung, Verträge, Haftung</p>
+                    <span class="fach-count">175 Anwälte</span>
+                </a>
+                <a href="maps.html?q=it-recht" class="fach-card">
+                    <div class="fach-icon">💻</div>
+                    <h3>IT- & Medienrecht</h3>
+                    <p>Datenschutz, DSGVO, Urheberrecht</p>
+                    <span class="fach-count">140 Anwälte</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- So funktioniert's -->
+    <section class="section how-it-works" id="so-funktionierts">
+        <div class="section-container">
+            <h2 class="section-title">So funktioniert's</h2>
+            <p class="section-subtitle">In drei einfachen Schritten zu Ihrem Anwalt</p>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">🔍</div>
+                    <h3>Anwalt suchen</h3>
+                    <p>Suchen Sie nach Fachgebiet und Standort oder nutzen Sie unsere Kartenansicht, um Anwälte in Ihrer Nähe zu finden.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📅</div>
+                    <h3>Termin buchen</h3>
+                    <p>Wählen Sie einen passenden Termin aus den verfügbaren Zeiten – online, ohne Wartezeit und rund um die Uhr.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🤝</div>
+                    <h3>Beratung erhalten</h3>
+                    <p>Treffen Sie Ihren Anwalt persönlich oder per Video-Call. Ihre erste Einschätzung erhalten Sie direkt im Gespräch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Lawyers -->
+    <section class="section featured">
+        <div class="section-container">
+            <h2 class="section-title">Top bewertete Anwälte</h2>
+            <p class="section-subtitle">Von Mandanten empfohlen</p>
+            <div class="lawyers-grid">
+                <div class="lawyer-card">
+                    <div class="lawyer-header">
+                        <div class="lawyer-avatar">👩‍⚖️</div>
+                        <span class="lawyer-badge">Top bewertet</span>
+                    </div>
+                    <h3>Dr. Anna Müller</h3>
+                    <p class="lawyer-specialty">Fachanwältin für Familienrecht</p>
+                    <p class="lawyer-location">📍 Hamburg-Mitte</p>
+                    <div class="lawyer-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.9 (127 Bewertungen)</span>
+                    </div>
+                    <div class="lawyer-availability">
+                        <span class="avail-dot"></span> Nächster Termin: Heute, 16:00
+                    </div>
+                    <button class="btn btn-book">Termin buchen</button>
+                </div>
+                <div class="lawyer-card">
+                    <div class="lawyer-header">
+                        <div class="lawyer-avatar">👨‍⚖️</div>
+                        <span class="lawyer-badge">Empfohlen</span>
+                    </div>
+                    <h3>RA Thomas Weber</h3>
+                    <p class="lawyer-specialty">Fachanwalt für Arbeitsrecht</p>
+                    <p class="lawyer-location">📍 Hamburg-Eimsbüttel</p>
+                    <div class="lawyer-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.8 (98 Bewertungen)</span>
+                    </div>
+                    <div class="lawyer-availability">
+                        <span class="avail-dot"></span> Nächster Termin: Morgen, 10:00
+                    </div>
+                    <button class="btn btn-book">Termin buchen</button>
+                </div>
+                <div class="lawyer-card">
+                    <div class="lawyer-header">
+                        <div class="lawyer-avatar">👩‍⚖️</div>
+                        <span class="lawyer-badge">Neu</span>
+                    </div>
+                    <h3>RAin Sarah Klein</h3>
+                    <p class="lawyer-specialty">Fachanwältin für Mietrecht</p>
+                    <p class="lawyer-location">📍 Hamburg-Altona</p>
+                    <div class="lawyer-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-text">4.6 (54 Bewertungen)</span>
+                    </div>
+                    <div class="lawyer-availability">
+                        <span class="avail-dot"></span> Nächster Termin: Heute, 14:30
+                    </div>
+                    <button class="btn btn-book">Termin buchen</button>
+                </div>
+                <div class="lawyer-card">
+                    <div class="lawyer-header">
+                        <div class="lawyer-avatar">👨‍⚖️</div>
+                        <span class="lawyer-badge">Erfahren</span>
+                    </div>
+                    <h3>Dr. Markus Braun</h3>
+                    <p class="lawyer-specialty">Fachanwalt für Strafrecht</p>
+                    <p class="lawyer-location">📍 Hamburg-Wandsbek</p>
+                    <div class="lawyer-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.9 (203 Bewertungen)</span>
+                    </div>
+                    <div class="lawyer-availability">
+                        <span class="avail-dot"></span> Nächster Termin: Übermorgen, 09:00
+                    </div>
+                    <button class="btn btn-book">Termin buchen</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials" id="bewertungen">
+        <div class="section-container">
+            <h2 class="section-title">Was unsere Nutzer sagen</h2>
+            <p class="section-subtitle">Echte Erfahrungen von echten Mandanten</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Innerhalb von 10 Minuten hatte ich einen Termin bei einem Fachanwalt für Arbeitsrecht. Die Beratung war hervorragend und hat mir sehr geholfen."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <strong>Michael S.</strong>
+                            <span>Hamburg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Endlich eine Plattform, die die Anwaltssuche so einfach macht wie einen Arzttermin zu buchen. Absolute Empfehlung!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">L</div>
+                        <div>
+                            <strong>Laura K.</strong>
+                            <span>Berlin</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Die Kartenansicht ist genial. Ich konnte sofort sehen, welche Kanzleien in meiner Nähe sind und direkt einen Termin buchen."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div>
+                            <strong>Peter W.</strong>
+                            <span>München</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="section-container">
+            <div class="cta-box">
+                <h2>Sind Sie Anwalt?</h2>
+                <p>Werden Sie Teil unseres Netzwerks und gewinnen Sie neue Mandanten. Kostenlos registrieren und sofort loslegen.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg">Jetzt als Anwalt registrieren</button>
+                    <button class="btn btn-outline btn-lg">Mehr erfahren</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚖️</span>
+                        <span class="logo-text">JurFind</span>
+                    </div>
+                    <p>Die moderne Vermittlungsplattform für Anwälte und Mandanten. Inspiriert von den besten Plattformen, gebaut für die Rechtsbranche.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Für Mandanten</h4>
+                    <a href="maps.html">Anwalt suchen</a>
+                    <a href="#fachgebiete">Fachgebiete</a>
+                    <a href="#so-funktionierts">So funktioniert's</a>
+                    <a href="#">Häufige Fragen</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Für Anwälte</h4>
+                    <a href="#">Registrierung</a>
+                    <a href="#">Vorteile</a>
+                    <a href="#">Preise</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Rechtliches</h4>
+                    <a href="impressum.html">Impressum</a>
+                    <a href="#">Datenschutz</a>
+                    <a href="#">AGB</a>
+                    <a href="#">Cookie-Einstellungen</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JurFind. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <h2>Anmelden</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-Mail</label>
+                    <input type="email" id="loginEmail" placeholder="ihre@email.de" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Passwort</label>
+                    <input type="password" id="loginPassword" placeholder="Passwort eingeben" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Anmelden</button>
+                <p class="form-footer">Noch kein Konto? <a href="#" id="switchToRegister">Jetzt registrieren</a></p>
+            </form>
+        </div>
     </div>
 
-    <div class="lawyer-card">
-      <div class="card-header">
-        <div class="avatar">👨‍⚖️</div>
-        <div class="card-info">
-          <div class="card-name">RA Marcus Böhm</div>
-          <div class="card-spec">Arbeitsrecht · Sozialrecht</div>
-          <div class="card-rating">
-            <span class="stars">★★★★★</span> 4.8 (93 Bewertungen)
-          </div>
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            <h2>Registrieren</h2>
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFirstName">Vorname</label>
+                        <input type="text" id="regFirstName" placeholder="Max" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">Nachname</label>
+                        <input type="text" id="regLastName" placeholder="Mustermann" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">E-Mail</label>
+                    <input type="email" id="regEmail" placeholder="ihre@email.de" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Passwort</label>
+                    <input type="password" id="regPassword" placeholder="Mind. 8 Zeichen" required>
+                </div>
+                <div class="form-group">
+                    <label>Ich bin:</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="userType" value="mandant" checked> Mandant
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="userType" value="anwalt"> Anwalt
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Kostenlos registrieren</button>
+                <p class="form-footer">Bereits registriert? <a href="#" id="switchToLogin">Anmelden</a></p>
+            </form>
         </div>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>📍 Hamburg-Altona</span>
-          <span>🏢 Kanzlei</span>
-        </div>
-        <span class="badge">● Heute verfügbar</span>
-      </div>
-      <div class="card-footer">
-        <div>
-          <div class="slot-label">Nächster freier Termin</div>
-          <div class="slot-time">Heute, 16:00 Uhr</div>
-        </div>
-        <button class="book-btn" onclick="window.location.href='maps.html'">Buchen</button>
-      </div>
     </div>
 
-    <div class="lawyer-card">
-      <div class="card-header">
-        <div class="avatar">👩‍⚖️</div>
-        <div class="card-info">
-          <div class="card-name">RA'in Lena Hoffmann</div>
-          <div class="card-spec">Mietrecht · Vertragsrecht</div>
-          <div class="card-rating">
-            <span class="stars">★★★★☆</span> 4.7 (74 Bewertungen)
-          </div>
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal modal-lg">
+            <button class="modal-close" id="closeBookingModal">&times;</button>
+            <h2>Termin buchen</h2>
+            <div id="bookingContent">
+                <div class="booking-lawyer-info">
+                    <div class="lawyer-avatar">👩‍⚖️</div>
+                    <div>
+                        <h3 id="bookingLawyerName">Dr. Anna Müller</h3>
+                        <p id="bookingLawyerSpec">Fachanwältin für Familienrecht</p>
+                    </div>
+                </div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="bookingDate">Datum wählen</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Verfügbare Uhrzeiten</label>
+                        <div class="time-slots" id="timeSlots">
+                            <button type="button" class="time-slot">09:00</button>
+                            <button type="button" class="time-slot">10:00</button>
+                            <button type="button" class="time-slot">11:00</button>
+                            <button type="button" class="time-slot active">14:00</button>
+                            <button type="button" class="time-slot">15:00</button>
+                            <button type="button" class="time-slot">16:00</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingType">Art der Beratung</label>
+                        <select id="bookingType">
+                            <option value="erstberatung">Erstberatung</option>
+                            <option value="folgeberatung">Folgeberatung</option>
+                            <option value="video">Video-Beratung</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingNote">Anmerkungen (optional)</label>
+                        <textarea id="bookingNote" rows="3" placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Termin bestätigen</button>
+                </form>
+            </div>
+            <div id="bookingSuccess" class="booking-success" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3>Termin bestätigt!</h3>
+                <p>Sie erhalten eine Bestätigung per E-Mail.</p>
+                <button class="btn btn-primary" id="closeBookingSuccess">Schließen</button>
+            </div>
         </div>
-      </div>
-      <div class="card-body">
-        <div class="card-meta">
-          <span>📍 Hamburg-Eimsbüttel</span>
-          <span>🏢 Kanzlei</span>
-        </div>
-        <span class="badge badge-busy">● Morgen verfügbar</span>
-      </div>
-      <div class="card-footer">
-        <div>
-          <div class="slot-label">Nächster freier Termin</div>
-          <div class="slot-time">Mo, 10:00 Uhr</div>
-        </div>
-        <button class="book-btn" onclick="window.location.href='maps.html'">Buchen</button>
-      </div>
     </div>
 
-  </div>
-
-  <div style="text-align:center; margin-top:2.5rem;">
-    <a href="maps.html" class="map-btn" style="display:inline-flex;">
-      Alle Anwälte auf der Karte anzeigen &nbsp;→
-    </a>
-  </div>
-</section>
-
-<!-- ── TESTIMONIALS ── -->
-<section>
-  <div class="section-tag">Erfahrungen</div>
-  <h2 class="section-title">Was unsere Mandanten sagen</h2>
-
-  <div class="testimonials-grid">
-    <div class="testi">
-      <p class="testi-quote">Innerhalb von 2 Stunden hatte ich einen Termin beim Fachanwalt für Arbeitsrecht. Der Prozess war unglaublich einfach.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">👩</div>
-        <div>
-          <div class="testi-name">Julia M.</div>
-          <div class="testi-sub">Mandantin aus Hamburg</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi">
-      <p class="testi-quote">Endlich eine Plattform, die Transparenz in die Anwaltswahl bringt. Die Bewertungen haben mir sehr geholfen.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">👨</div>
-        <div>
-          <div class="testi-name">Thomas K.</div>
-          <div class="testi-sub">Mandant aus Berlin</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi">
-      <p class="testi-quote">Die Kartenansicht ist genial – ich konnte sofort sehen, welche Kanzleien in meiner Nähe verfügbar waren.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">👩</div>
-        <div>
-          <div class="testi-name">Anna S.</div>
-          <div class="testi-sub">Mandantin aus München</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FOR LAWYERS ── -->
-<section class="for-lawyers" id="fuer-anwaelte">
-  <div class="for-lawyers-inner">
-    <div>
-      <div class="section-tag">Für Anwälte & Kanzleien</div>
-      <h2 class="section-title">Wachsen Sie mit uns</h2>
-      <p class="section-sub">
-        Registrieren Sie Ihre Kanzlei kostenlos und erreichen Sie tausende potenzielle Mandanten.
-        Nutzen Sie unser Online-Buchungssystem und steigern Sie Ihre Sichtbarkeit.
-      </p>
-    </div>
-    <a href="#" class="btn-white">Kanzlei registrieren →</a>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="nav-logo">Kennethateinankleinen</div>
-      <p class="footer-desc">Die führende Plattform zur Vermittlung zwischen Mandanten und Anwälten in Deutschland.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Plattform</h4>
-      <ul>
-        <li><a href="maps.html">Karte</a></li>
-        <li><a href="#">Anwälte</a></li>
-        <li><a href="#">Fachgebiete</a></li>
-        <li><a href="#">Bewertungen</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Für Anwälte</h4>
-      <ul>
-        <li><a href="#">Registrieren</a></li>
-        <li><a href="#">Preise</a></li>
-        <li><a href="#">Partnerportal</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Rechtliches</h4>
-      <ul>
-        <li><a href="#">Datenschutz</a></li>
-        <li><a href="#">Impressum</a></li>
-        <li><a href="#">AGB</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Kennethateinankleinen GmbH. Alle Rechte vorbehalten.</span>
-    <span>🇩🇪 Made in Germany</span>
-  </div>
-</footer>
-
+    <script src="js/main.js"></script>
 </body>
 </html>

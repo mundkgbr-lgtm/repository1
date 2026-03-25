@@ -1,0 +1,352 @@
+/* ============================================
+   Maps Page Styles
+   ============================================ */
+
+.maps-page {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.navbar-maps {
+    position: relative;
+}
+
+/* ============ LAYOUT ============ */
+.maps-layout {
+    display: flex;
+    height: calc(100vh - 72px);
+}
+
+/* ============ SIDEBAR ============ */
+.maps-sidebar {
+    width: 420px;
+    min-width: 420px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.maps-sidebar.hidden {
+    margin-left: -420px;
+}
+
+.sidebar-header {
+    padding: 20px 24px 0;
+}
+
+.sidebar-header h2 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+}
+
+.sidebar-location {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ============ FILTERS ============ */
+.filter-section {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: inherit;
+    background: white;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ============ RESULTS ============ */
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.results-header span {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.results-header select {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    background: white;
+}
+
+.results-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+/* ============ RESULT CARD ============ */
+.result-card {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.result-card:hover,
+.result-card.active {
+    background: #fdf5f7;
+}
+
+.result-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+
+.result-card h3 {
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+.result-distance {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.result-specialty {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 6px;
+}
+
+.result-address {
+    font-size: 0.82rem;
+    color: var(--text-lighter);
+    margin-bottom: 8px;
+}
+
+.result-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-rating {
+    font-size: 0.85rem;
+}
+
+.result-rating .stars {
+    color: #f59e0b;
+}
+
+.result-rating .count {
+    color: var(--text-light);
+    font-size: 0.8rem;
+}
+
+.result-avail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #059669;
+    font-weight: 500;
+}
+
+.result-avail .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #059669;
+}
+
+.result-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.result-actions .btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.82rem;
+}
+
+/* ============ MAP ============ */
+.map-container {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.btn-locate {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: var(--shadow-lg);
+    font-size: 1.3rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-locate:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-toggle-sidebar {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: white;
+    box-shadow: var(--shadow-lg);
+    font-size: 1.2rem;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============ MAP POPUP ============ */
+.map-popup {
+    font-family: 'Inter', sans-serif;
+    min-width: 220px;
+}
+
+.map-popup h3 {
+    font-size: 1rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.map-popup .popup-specialty {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.map-popup .popup-address {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.map-popup .popup-rating {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.map-popup .popup-rating .stars {
+    color: #f59e0b;
+}
+
+.map-popup .popup-avail {
+    font-size: 0.8rem;
+    color: #059669;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.popup-book-btn {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    background: #7A1B2D;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.popup-book-btn:hover {
+    background: #9B2D42;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .maps-sidebar {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        bottom: 0;
+        z-index: 900;
+        width: 100%;
+        min-width: unset;
+        transform: translateX(0);
+    }
+
+    .maps-sidebar.hidden {
+        margin-left: 0;
+        transform: translateX(-100%);
+    }
+
+    .btn-toggle-sidebar {
+        display: flex;
+    }
+
+    .navbar-maps .nav-links {
+        display: none;
+    }
+}
+
+/* ============ Booking address ============ */
+.booking-addr {
+    font-size: 0.82rem;
+    color: var(--text-lighter);
+    margin-top: 2px;
+}
