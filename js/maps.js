@@ -1,5 +1,5 @@
 // ============================================
-// Kennethateinenkleinen - Maps Page
+// JurFind - Maps Page
 // Centered on McDonald's Eiffestraße, Hamburg
 // ============================================
 
@@ -213,15 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
         .bindPopup('<strong>Ihr Standort</strong><br>McDonald\'s Eiffestraße, Hamburg');
 
     // ---- Kanzlei Markers ----
-    const kanzleiIcon = (color = '#0b3d91') => L.divIcon({
+    const kanzleiIcon = (color = '#7A1B2D') => L.divIcon({
         className: 'custom-marker kanzlei-marker',
         html: `<div style="background:${color};color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.3);">⚖️</div>`,
         iconSize: [36, 36],
         iconAnchor: [18, 18]
     });
 
-    const activeIcon = kanzleiIcon('#00c9a7');
-    const defaultIcon = kanzleiIcon('#0b3d91');
+    const activeIcon = kanzleiIcon('#C9A84C');
+    const defaultIcon = kanzleiIcon('#7A1B2D');
 
     let markers = {};
     let activeMarkerId = null;

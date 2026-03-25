@@ -1,5 +1,5 @@
 // ============================================
-// Kennethateinenkleinen - Main JavaScript
+// JurFind - Main JavaScript
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {

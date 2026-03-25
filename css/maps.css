@@ -128,7 +128,7 @@
 
 .result-card:hover,
 .result-card.active {
-    background: #f0f5ff;
+    background: #fdf5f7;
 }
 
 .result-card-header {
@@ -302,7 +302,7 @@
     display: block;
     width: 100%;
     padding: 8px;
-    background: #0b3d91;
+    background: #7A1B2D;
     color: white;
     border: none;
     border-radius: 8px;
@@ -314,7 +314,7 @@
 }
 
 .popup-book-btn:hover {
-    background: #1a5fc9;
+    background: #9B2D42;
 }
 
 /* ============ RESPONSIVE ============ */

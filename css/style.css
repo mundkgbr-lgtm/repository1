@@ -1,16 +1,16 @@
 /* ============================================
-   Kennethateinenkleinen - Main Stylesheet
+   JurFind - Main Stylesheet
    Inspired by doctolib.de
    ============================================ */
 
 :root {
-    --primary: #0b3d91;
-    --primary-light: #1a5fc9;
-    --primary-dark: #072c6b;
-    --accent: #00c9a7;
-    --accent-light: #33f0cc;
-    --accent-dark: #009b82;
-    --bg: #f7f9fc;
+    --primary: #7A1B2D;
+    --primary-light: #9B2D42;
+    --primary-dark: #5C1020;
+    --accent: #C9A84C;
+    --accent-light: #D4BA6A;
+    --accent-dark: #A88B3A;
+    --bg: #FAF8F5;
     --bg-white: #ffffff;
     --text: #1a1a2e;
     --text-light: #6b7280;
@@ -189,7 +189,7 @@ body {
 .btn-primary:hover {
     background: var(--primary-light);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(11, 61, 145, 0.3);
+    box-shadow: 0 4px 12px rgba(122, 27, 45, 0.3);
 }
 
 .btn-outline {
@@ -244,13 +244,13 @@ body {
     font-size: 1.1rem;
     border-radius: var(--radius);
     margin-top: 24px;
-    box-shadow: 0 4px 15px rgba(11, 61, 145, 0.3);
+    box-shadow: 0 4px 15px rgba(122, 27, 45, 0.3);
     animation: pulse-glow 2s infinite;
 }
 
 .btn-map-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(11, 61, 145, 0.4);
+    box-shadow: 0 8px 25px rgba(122, 27, 45, 0.4);
 }
 
 .btn-map-cta .map-icon {
@@ -266,8 +266,8 @@ body {
 }
 
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 4px 15px rgba(11, 61, 145, 0.3); }
-    50% { box-shadow: 0 4px 25px rgba(11, 61, 145, 0.5); }
+    0%, 100% { box-shadow: 0 4px 15px rgba(122, 27, 45, 0.3); }
+    50% { box-shadow: 0 4px 25px rgba(122, 27, 45, 0.5); }
 }
 
 /* ============ HERO ============ */
@@ -275,7 +275,7 @@ body {
     padding: 120px 24px 80px;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(170deg, #f0f5ff 0%, #ffffff 50%, #f0fdf9 100%);
+    background: linear-gradient(170deg, #fdf5f7 0%, #ffffff 50%, #faf6ee 100%);
     min-height: 90vh;
     display: flex;
     align-items: center;
@@ -624,7 +624,7 @@ body {
 
 /* ============ HOW IT WORKS ============ */
 .how-it-works {
-    background: linear-gradient(170deg, #f0f5ff, #f0fdf9);
+    background: linear-gradient(170deg, #fdf5f7, #faf6ee);
 }
 
 .steps-grid {
@@ -1037,7 +1037,7 @@ body {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.1);
+    box-shadow: 0 0 0 3px rgba(122, 27, 45, 0.1);
 }
 
 .form-row {
