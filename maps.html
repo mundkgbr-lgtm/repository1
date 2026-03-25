@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anwälte in meiner Nähe – Kennethateinankleinen</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:      #1a73e8;
+      --blue-dark: #1558c0;
+      --teal:      #00bfa5;
+      --gray-50:   #f8fafc;
+      --gray-100:  #f1f5f9;
+      --gray-200:  #e2e8f0;
+      --gray-600:  #475569;
+      --gray-800:  #1e293b;
+      --white:     #ffffff;
+    }
+
+    html, body { height: 100%; font-family: 'Inter', sans-serif; color: var(--gray-800); overflow: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    .nav-logo {
+      font-size: 1.15rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-decoration: none;
+    }
+
+    .back-btn {
+      display: flex; align-items: center; gap: .45rem;
+      font-size: .85rem; font-weight: 600;
+      color: var(--gray-600);
+      text-decoration: none;
+      padding: .4rem .9rem;
+      border-radius: 8px;
+      border: 1px solid var(--gray-200);
+      transition: all .2s;
+    }
+
+    .back-btn:hover { background: var(--gray-50); color: var(--gray-800); }
+
+    /* ── LAYOUT ── */
+    .app {
+      display: flex;
+      height: 100vh;
+      padding-top: 60px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 420px;
+      min-width: 340px;
+      background: var(--white);
+      border-right: 1px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .sidebar-head {
+      padding: 1.2rem 1.3rem 0;
+      border-bottom: 1px solid var(--gray-100);
+      flex-shrink: 0;
+    }
+
+    .sidebar-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .9rem;
+    }
+
+    /* Search */
+    .search-row {
+      display: flex; gap: .5rem;
+      margin-bottom: .9rem;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: .6rem .9rem;
+      font-size: .88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .search-input:focus { border-color: var(--blue); }
+
+    .search-go {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: .6rem 1rem;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    .search-go:hover { background: var(--blue-dark); }
+
+    /* Filters */
+    .filters {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+      padding-bottom: 1rem;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--gray-200);
+      border-radius: 999px;
+      padding: .3rem .85rem;
+      font-size: .78rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--white);
+      font-family: inherit;
+      transition: all .2s;
+      color: var(--gray-600);
+    }
+
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    /* Results */
+    .results-meta {
+      padding: .7rem 1.3rem;
+      font-size: .8rem;
+      color: var(--gray-600);
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-100);
+      flex-shrink: 0;
+    }
+
+    .results-meta span { font-weight: 700; color: var(--blue); }
+
+    .results-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: .8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+
+    /* Lawyer card in sidebar */
+    .lcard {
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--white);
+    }
+
+    .lcard:hover, .lcard.selected {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(26,115,232,.15);
+    }
+
+    .lcard-top {
+      display: flex; align-items: flex-start; gap: .8rem;
+      margin-bottom: .7rem;
+    }
+
+    .lavatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, #e8f0fe, #d0f4ef);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+
+    .linfo { flex: 1; }
+
+    .lname { font-size: .93rem; font-weight: 700; }
+
+    .lspec { font-size: .77rem; color: var(--blue); font-weight: 600; margin-top: .1rem; }
+
+    .lrating {
+      display: flex; align-items: center; gap: .25rem;
+      font-size: .76rem; color: var(--gray-600); margin-top: .25rem;
+    }
+
+    .stars { color: #f59e0b; }
+
+    .lmeta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      font-size: .77rem; color: var(--gray-600);
+      margin-bottom: .6rem;
+    }
+
+    .lmeta span { display: flex; align-items: center; gap: .25rem; }
+
+    .lcard-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: .6rem;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: .4rem; }
+
+    .avail-dot.busy { background: #f59e0b; }
+
+    .avail-label { font-size: .76rem; color: var(--gray-600); }
+
+    .lbook-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none; border-radius: 7px;
+      padding: .4rem .9rem;
+      font-size: .8rem; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      transition: background .2s;
+    }
+
+    .lbook-btn:hover { background: var(--blue-dark); }
+
+    /* ── MAP ── */
+    #map {
+      flex: 1;
+      height: 100%;
+    }
+
+    /* Custom marker */
+    .custom-marker {
+      background: var(--blue);
+      border: 3px solid var(--white);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 3px 12px rgba(26,115,232,.5);
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform .15s;
+    }
+
+    .custom-marker:hover { background: var(--blue-dark); }
+
+    .marker-inner {
+      transform: rotate(45deg);
+      font-size: 1rem;
+    }
+
+    /* Popup */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,.15) !important;
+      padding: 0 !important;
+      overflow: hidden;
+      min-width: 260px;
+    }
+
+    .leaflet-popup-content {
+      margin: 0 !important;
+      width: 260px !important;
+    }
+
+    .popup-content { padding: 1rem; }
+
+    .popup-name { font-size: .97rem; font-weight: 700; margin-bottom: .2rem; }
+
+    .popup-spec { font-size: .78rem; color: var(--blue); font-weight: 600; margin-bottom: .4rem; }
+
+    .popup-rating { font-size: .78rem; color: var(--gray-600); margin-bottom: .6rem; }
+
+    .popup-address { font-size: .78rem; color: var(--gray-600); margin-bottom: .8rem; }
+
+    .popup-btn {
+      display: block; width: 100%;
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: 8px;
+      padding: .55rem;
+      font-size: .85rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-align: center;
+      text-decoration: none;
+    }
+
+    .popup-btn:hover { background: var(--blue-dark); }
+
+    /* Booking modal */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.45);
+      align-items: center; justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 90%; max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+      animation: modalIn .2s ease;
+    }
+
+    @keyframes modalIn { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .modal h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: .3rem; }
+
+    .modal-spec { font-size: .85rem; color: var(--blue); font-weight: 600; margin-bottom: 1.2rem; }
+
+    .modal label { font-size: .82rem; font-weight: 600; display: block; margin-bottom: .35rem; color: var(--gray-600); }
+
+    .modal input, .modal select, .modal textarea {
+      width: 100%; border: 1px solid var(--gray-200);
+      border-radius: 8px; padding: .6rem .9rem;
+      font-size: .9rem; font-family: inherit; outline: none;
+      transition: border-color .2s; margin-bottom: 1rem;
+    }
+
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--blue); }
+
+    .modal textarea { resize: vertical; min-height: 80px; }
+
+    .modal-footer { display: flex; gap: 1rem; justify-content: flex-end; margin-top: .5rem; }
+
+    .btn-cancel {
+      border: 1px solid var(--gray-200); background: var(--white);
+      border-radius: 8px; padding: .6rem 1.3rem;
+      font-size: .9rem; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: background .2s;
+    }
+
+    .btn-cancel:hover { background: var(--gray-50); }
+
+    .btn-confirm {
+      background: var(--blue); color: var(--white); border: none;
+      border-radius: 8px; padding: .6rem 1.5rem;
+      font-size: .9rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background .2s;
+    }
+
+    .btn-confirm:hover { background: var(--blue-dark); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .sidebar { width: 100%; min-width: unset; position: fixed; bottom: 0; left: 0; right: 0; height: 50vh; border-right: none; border-top: 1px solid var(--gray-200); z-index: 500; }
+      .app { flex-direction: column; }
+      #map { height: 50vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Kennethateinankleinen</a>
+  <a href="index.html" class="back-btn">
+    ← Zurück zur Startseite
+  </a>
+</nav>
+
+<!-- APP LAYOUT -->
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>Anwälte in meiner Nähe</h2>
+
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="text" placeholder="Fachgebiet oder Name …" />
+        <button class="search-go" onclick="filterCards()">Suchen</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-chip active" onclick="toggleFilter(this,'alle')">Alle</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'Familienrecht')">Familienrecht</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'Arbeitsrecht')">Arbeitsrecht</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'Mietrecht')">Mietrecht</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'Strafrecht')">Strafrecht</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'verfügbar')">Heute frei</button>
+      </div>
+    </div>
+
+    <div class="results-meta" id="resultsMeta">
+      <span id="resultCount">12</span> Kanzleien gefunden · Hamburg Eiffestraße
+    </div>
+
+    <div class="results-list" id="resultsList"></div>
+  </aside>
+
+  <!-- MAP -->
+  <div id="map"></div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modalName">Termin buchen</h3>
+    <div class="modal-spec" id="modalSpec"></div>
+
+    <label for="mName">Ihr Name</label>
+    <input id="mName" type="text" placeholder="Max Mustermann" />
+
+    <label for="mEmail">E-Mail-Adresse</label>
+    <input id="mEmail" type="email" placeholder="max@email.de" />
+
+    <label for="mDate">Wunschtermin</label>
+    <input id="mDate" type="datetime-local" />
+
+    <label for="mTopic">Ihr Anliegen</label>
+    <textarea id="mTopic" placeholder="Kurze Beschreibung Ihres rechtlichen Anliegens …"></textarea>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Abbrechen</button>
+      <button class="btn-confirm" onclick="confirmBooking()">Termin anfragen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+// Center: McDonald's Eiffestraße, Hamburg  (53.5535, 10.0282)
+const CENTER = [53.5535, 10.0282];
+
+const LAWYERS = [
+  {
+    id: 1, name: "Dr. Sabine Keller",
+    spec: "Familienrecht · Erbrecht",
+    rating: 4.9, reviews: 127,
+    address: "Eiffestraße 12, 20537 Hamburg",
+    lat: 53.5548, lng: 10.0251,
+    available: true, slot: "Heute, 14:30",
+    avatar: "👩‍⚖️", years: "18 Jahre Erfahrung"
+  },
+  {
+    id: 2, name: "RA Marcus Böhm",
+    spec: "Arbeitsrecht · Sozialrecht",
+    rating: 4.8, reviews: 93,
+    address: "Hammer Str. 45, 20537 Hamburg",
+    lat: 53.5512, lng: 10.0310,
+    available: true, slot: "Heute, 16:00",
+    avatar: "👨‍⚖️", years: "12 Jahre Erfahrung"
+  },
+  {
+    id: 3, name: "RA'in Lena Hoffmann",
+    spec: "Mietrecht · Vertragsrecht",
+    rating: 4.7, reviews: 74,
+    address: "Ausschläger Weg 32, 20537 Hamburg",
+    lat: 53.5560, lng: 10.0340,
+    available: false, slot: "Mo, 10:00 Uhr",
+    avatar: "👩‍⚖️", years: "9 Jahre Erfahrung"
+  },
+  {
+    id: 4, name: "Kanzlei Müller & Partner",
+    spec: "Strafrecht · Verkehrsrecht",
+    rating: 4.6, reviews: 58,
+    address: "Billstedter Hauptstr. 2, 22111 Hamburg",
+    lat: 53.5498, lng: 10.0265,
+    available: true, slot: "Heute, 11:00",
+    avatar: "⚖️", years: "Kanzlei seit 2005"
+  },
+  {
+    id: 5, name: "RA Thomas Schreiber",
+    spec: "IT-Recht · Medienrecht",
+    rating: 4.9, reviews: 41,
+    address: "Nordkanalstraße 28, 20097 Hamburg",
+    lat: 53.5575, lng: 10.0220,
+    available: true, slot: "Heute, 15:30",
+    avatar: "👨‍⚖️", years: "7 Jahre Erfahrung"
+  },
+  {
+    id: 6, name: "RA'in Monika Braun",
+    spec: "Familienrecht · Sorgerecht",
+    rating: 4.8, reviews: 112,
+    address: "Eiffestraße 88, 20537 Hamburg",
+    lat: 53.5527, lng: 10.0295,
+    available: false, slot: "Di, 09:30 Uhr",
+    avatar: "👩‍⚖️", years: "15 Jahre Erfahrung"
+  },
+  {
+    id: 7, name: "Kanzlei Richter & Vogt",
+    spec: "Unternehmensrecht · Vertragsrecht",
+    rating: 4.5, reviews: 87,
+    address: "Amsinckstraße 57, 20097 Hamburg",
+    lat: 53.5490, lng: 10.0235,
+    available: true, slot: "Heute, 17:00",
+    avatar: "🏢", years: "Kanzlei seit 1998"
+  },
+  {
+    id: 8, name: "RA Karl-Heinz Wendt",
+    spec: "Steuerrecht · Insolvenzrecht",
+    rating: 4.7, reviews: 63,
+    address: "Beim Strohhause 17, 20097 Hamburg",
+    lat: 53.5542, lng: 10.0188,
+    available: true, slot: "Heute, 13:00",
+    avatar: "👨‍⚖️", years: "22 Jahre Erfahrung"
+  },
+  {
+    id: 9, name: "RA'in Sandra Neumann",
+    spec: "Arbeitsrecht · Gleichstellungsrecht",
+    rating: 4.9, reviews: 55,
+    address: "Marckmannstraße 11, 20539 Hamburg",
+    lat: 53.5515, lng: 10.0370,
+    available: false, slot: "Mi, 14:00 Uhr",
+    avatar: "👩‍⚖️", years: "11 Jahre Erfahrung"
+  },
+  {
+    id: 10, name: "Kanzlei Hansen & Co.",
+    spec: "Mietrecht · Immobilienrecht",
+    rating: 4.6, reviews: 99,
+    address: "Eiffestraße 130, 20537 Hamburg",
+    lat: 53.5555, lng: 10.0315,
+    available: true, slot: "Heute, 10:30",
+    avatar: "🏠", years: "Kanzlei seit 2010"
+  },
+  {
+    id: 11, name: "RA Felix König",
+    spec: "Strafrecht · Ordnungswidrigkeiten",
+    rating: 4.8, reviews: 44,
+    address: "Stoltenstraße 5, 20537 Hamburg",
+    lat: 53.5570, lng: 10.0265,
+    available: true, slot: "Heute, 12:00",
+    avatar: "👨‍⚖️", years: "6 Jahre Erfahrung"
+  },
+  {
+    id: 12, name: "RA'in Petra Vogt",
+    spec: "Erbrecht · Testamentsvollstreckung",
+    rating: 4.7, reviews: 77,
+    address: "Süderstraße 35, 20097 Hamburg",
+    lat: 53.5504, lng: 10.0198,
+    available: false, slot: "Do, 11:00 Uhr",
+    avatar: "📜", years: "19 Jahre Erfahrung"
+  }
+];
+
+// ── MAP SETUP ─────────────────────────────────────────────────────────────
+const map = L.map('map', {
+  center: CENTER,
+  zoom: 15,
+  zoomControl: false
+});
+
+L.control.zoom({ position: 'topright' }).addTo(map);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19
+}).addTo(map);
+
+// ── HOME MARKER (McDonald's Eiffestraße) ──────────────────────────────────
+const homeIcon = L.divIcon({
+  className: '',
+  html: `<div style="
+    background:#ea4335; border:3px solid #fff; border-radius:50%;
+    width:18px; height:18px; box-shadow:0 2px 8px rgba(234,67,53,.6);
+    position:relative;
+  ">
+    <div style="
+      position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+      background:#ea4335; color:#fff; border-radius:6px;
+      padding:2px 8px; font-size:11px; font-weight:700; white-space:nowrap;
+      font-family:Inter,sans-serif;
+    ">📍 Mein Standort</div>
+  </div>`,
+  iconSize: [18, 18],
+  iconAnchor: [9, 9]
+});
+
+L.marker(CENTER, { icon: homeIcon }).addTo(map)
+  .bindPopup('<b>📍 Mein Standort</b><br>McDonald\'s Eiffestraße, Hamburg');
+
+// ── MARKERS ───────────────────────────────────────────────────────────────
+const markers = {};
+const leafletMarkers = {};
+
+function makeIcon(available) {
+  const color = available ? '#1a73e8' : '#64748b';
+  return L.divIcon({
+    className: '',
+    html: `<div style="
+      background:${color}; border:3px solid #fff; border-radius:50% 50% 50% 0;
+      transform:rotate(-45deg); width:34px; height:34px;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 3px 12px ${available ? 'rgba(26,115,232,.5)' : 'rgba(0,0,0,.25)'};
+      cursor:pointer;
+    ">
+      <span style="transform:rotate(45deg); font-size:1rem;">⚖️</span>
+    </div>`,
+    iconSize: [34, 34],
+    iconAnchor: [17, 34],
+    popupAnchor: [0, -36]
+  });
+}
+
+LAWYERS.forEach(l => {
+  const marker = L.marker([l.lat, l.lng], { icon: makeIcon(l.available) }).addTo(map);
+
+  const popupHtml = `
+    <div class="popup-content">
+      <div class="popup-name">${l.avatar} ${l.name}</div>
+      <div class="popup-spec">${l.spec}</div>
+      <div class="popup-rating">★ ${l.rating} (${l.reviews} Bewertungen)</div>
+      <div class="popup-address">📍 ${l.address}</div>
+      <button class="popup-btn" onclick="openModal(${l.id})">Termin buchen</button>
+    </div>`;
+
+  marker.bindPopup(popupHtml, { maxWidth: 280 });
+  marker.on('click', () => {
+    highlightCard(l.id);
+    map.setView([l.lat, l.lng], Math.max(map.getZoom(), 16));
+  });
+  leafletMarkers[l.id] = marker;
+});
+
+// ── SIDEBAR CARDS ─────────────────────────────────────────────────────────
+let activeFilter = 'alle';
+let searchTerm = '';
+
+function renderCards(list) {
+  const container = document.getElementById('resultsList');
+  document.getElementById('resultCount').textContent = list.length;
+  container.innerHTML = '';
+
+  list.forEach(l => {
+    const stars = '★'.repeat(Math.floor(l.rating)) + (l.rating % 1 >= 0.5 ? '½' : '');
+    const card = document.createElement('div');
+    card.className = 'lcard';
+    card.id = `card-${l.id}`;
+    card.innerHTML = `
+      <div class="lcard-top">
+        <div class="lavatar">${l.avatar}</div>
+        <div class="linfo">
+          <div class="lname">${l.name}</div>
+          <div class="lspec">${l.spec}</div>
+          <div class="lrating">
+            <span class="stars">★ ${l.rating}</span>
+            &nbsp;(${l.reviews} Bewertungen)
+          </div>
+        </div>
+      </div>
+      <div class="lmeta">
+        <span>📍 ${l.address}</span>
+        <span>🕐 ${l.years}</span>
+      </div>
+      <div class="lcard-footer">
+        <div>
+          <span class="avail-dot ${l.available ? '' : 'busy'}"></span>
+          <span class="avail-label">${l.available ? 'Heute verfügbar · ' : ''}${l.slot}</span>
+        </div>
+        <button class="lbook-btn" onclick="openModal(${l.id}); event.stopPropagation();">Buchen</button>
+      </div>`;
+    card.addEventListener('click', () => {
+      map.setView([l.lat, l.lng], 17);
+      leafletMarkers[l.id].openPopup();
+      highlightCard(l.id);
+    });
+    container.appendChild(card);
+  });
+}
+
+function highlightCard(id) {
+  document.querySelectorAll('.lcard').forEach(c => c.classList.remove('selected'));
+  const el = document.getElementById(`card-${id}`);
+  if (el) { el.classList.add('selected'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+
+function filterData() {
+  return LAWYERS.filter(l => {
+    const matchSearch = !searchTerm ||
+      l.name.toLowerCase().includes(searchTerm) ||
+      l.spec.toLowerCase().includes(searchTerm);
+    const matchFilter =
+      activeFilter === 'alle' ? true :
+      activeFilter === 'verfügbar' ? l.available :
+      l.spec.toLowerCase().includes(activeFilter.toLowerCase());
+    return matchSearch && matchFilter;
+  });
+}
+
+function filterCards() {
+  searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+  const list = filterData();
+  renderCards(list);
+
+  // Show/hide markers
+  LAWYERS.forEach(l => {
+    const inList = list.find(x => x.id === l.id);
+    if (inList) {
+      if (!map.hasLayer(leafletMarkers[l.id])) leafletMarkers[l.id].addTo(map);
+    } else {
+      if (map.hasLayer(leafletMarkers[l.id])) map.removeLayer(leafletMarkers[l.id]);
+    }
+  });
+}
+
+function toggleFilter(btn, val) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = val;
+  filterCards();
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') filterCards();
+});
+
+// Initial render
+renderCards(LAWYERS);
+
+// ── MODAL ─────────────────────────────────────────────────────────────────
+function openModal(id) {
+  const l = LAWYERS.find(x => x.id === id);
+  document.getElementById('modalName').textContent = `Termin bei ${l.name}`;
+  document.getElementById('modalSpec').textContent = l.spec;
+  // Default to tomorrow 10:00
+  const t = new Date(); t.setDate(t.getDate() + 1); t.setHours(10, 0, 0, 0);
+  document.getElementById('mDate').value = t.toISOString().slice(0, 16);
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function confirmBooking() {
+  const name = document.getElementById('mName').value.trim();
+  const email = document.getElementById('mEmail').value.trim();
+  if (!name || !email) { alert('Bitte Namen und E-Mail eingeben.'); return; }
+  closeModal();
+  // Success toast
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed; bottom:2rem; left:50%; transform:translateX(-50%);
+    background:#1a73e8; color:#fff; border-radius:12px;
+    padding:1rem 2rem; font-weight:600; font-size:.95rem;
+    box-shadow:0 8px 32px rgba(26,115,232,.4); z-index:3000;
+    animation: fadeIn .3s ease;`;
+  toast.textContent = '✅ Terminanfrage erfolgreich gesendet!';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// Close modal on overlay click
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+</script>
+
+<style>
+  @keyframes fadeIn { from { opacity:0; transform:translateX(-50%) translateY(10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+</style>
+</body>
+</html>
